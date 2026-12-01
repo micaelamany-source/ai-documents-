@@ -1,0 +1,21 @@
+student_id,name,age,grade,attendance_pct,department,study_hours,assignment_score,exam_score
+1,Ava,18,88,96,Math,8,90,87
+2,Liam,19,92,91,Biology,12,94,91
+3,Mia,20,79,88,Physics,6,82,78
+4,Noah,18,85,93,History,9,86,84
+5,Sophia,21,,98,Computer Science,15,97,95
+6,Ethan,22,,82,Chemistry,5,75,72
+7,Isabella,19,89,95,Math,11,91,89
+8,Lucas,20,91,90,Biology,13,93,90
+9,Amelia,18,84,87,Physics,7,85,81
+10,Mason,23,78,85,History,4,80,76
+11,Harper,21,93,97,Computer Science,16,96,94
+12,Logan,19,86,,Chemistry,10,88,85
+13,Evelyn,20,90,94,Math,12,92,90
+14,James,22,76,80,Biology,3,78,74
+15,Abigail,18,82,92,Physics,8,84,80
+16,Benjamin,21,94,99,History,14,98,96
+17,Emily,20,87,86,Computer Science,9,89,86
+18,Elijah,19,80,84,Chemistry,6,81,77
+19,Charlotte,22,96,96,Math,17,99,98
+20,Henry,23,83,91,Biology,7,87,83

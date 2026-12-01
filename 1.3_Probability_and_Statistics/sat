@@ -1,0 +1,883 @@
+{
+ "cells": [
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "# A Comprehensive Guide to Statistics for Machine Learning\n",
+    "\n",
+    "This notebook provides a structured overview of key statistical concepts essential for understanding and applying machine learning. Each topic includes a general definition and a Python code example to illustrate the concept in practice."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### Initial Setup\n",
+    "First, let's import the common libraries we'll use throughout the notebook."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "import numpy as np\n",
+    "import pandas as pd\n",
+    "import matplotlib.pyplot as plt\n",
+    "import seaborn as sns\n",
+    "from scipy import stats\n",
+    "\n",
+    "# Set a consistent style for plots\n",
+    "sns.set_style('whitegrid')"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "## ✅ Fundamental Concepts\n",
+    "These are the building blocks of statistics, used to describe and summarize data."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### Descriptive Statistics\n",
+    "**Definition:** Descriptive statistics are brief informational coefficients that summarize a given data set, which can be either a representation of the entire or a sample of a population. They are broken down into measures of central tendency and measures of variability (spread)."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "#### Mean, Median, Mode\n",
+    "- **Mean:** The average of all data points. Highly sensitive to outliers.\n",
+    "- **Median:** The middle value of a dataset when it is sorted in ascending order. Robust to outliers.\n",
+    "- **Mode:** The value that appears most frequently in a dataset. A dataset can have one mode, more than one, or no mode at all."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Example Data\n",
+    "data = [1, 2, 2, 3, 4, 5, 5, 5, 6, 7, 8, 9, 10, 50]\n",
+    "\n",
+    "# Main Example: Calculate Mean, Median, Mode\n",
+    "mean_val = np.mean(data)\n",
+    "median_val = np.median(data)\n",
+    "mode_val = stats.mode(data)\n",
+    "\n",
+    "print(f\"Data: {data}\")\n",
+    "print(f\"Mean: {mean_val:.2f} (influenced by the outlier 50)\")\n",
+    "print(f\"Median: {median_val} (not influenced by the outlier)\")\n",
+    "print(f\"Mode: {mode_val.mode[0]} (appears {mode_val.count[0]} times)\")"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "#### Range, Variance, Standard Deviation\n",
+    "- **Range:** The difference between the highest and lowest values in a dataset.\n",
+    "- **Variance:** The average of the squared differences from the Mean. It measures how spread out the data is.\n",
+    "- **Standard Deviation:** The square root of the variance. It is expressed in the same units as the data, making it more interpretable than variance."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Example using the same data\n",
+    "data = [1, 2, 2, 3, 4, 5, 5, 5, 6, 7, 8, 9, 10, 50]\n",
+    "\n",
+    "# Main Example: Calculate measures of spread\n",
+    "range_val = np.ptp(data) # Peak-to-Peak\n",
+    "variance_val = np.var(data)\n",
+    "std_dev_val = np.std(data)\n",
+    "\n",
+    "print(f\"Range: {range_val}\")\n",
+    "print(f\"Variance: {variance_val:.2f}\")\n",
+    "print(f\"Standard Deviation: {std_dev_val:.2f}\")"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "#### Percentiles, Quartiles, IQR\n",
+    "- **Percentiles:** A measure indicating the value below which a given percentage of observations in a group of observations falls. The 50th percentile is the median.\n",
+    "- **Quartiles:** Values that divide the data into four equal parts. Q1 is the 25th percentile, Q2 is the 50th (median), and Q3 is the 75th.\n",
+    "- **Interquartile Range (IQR):** The range between the first and third quartiles (IQR = Q3 - Q1). It's a robust measure of spread, useful for identifying outliers."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Example Data\n",
+    "data = np.array([10, 20, 22, 25, 28, 30, 33, 35, 40, 50])\n",
+    "\n",
+    "# Main Example: Calculate Quartiles and IQR\n",
+    "q1 = np.percentile(data, 25)\n",
+    "q3 = np.percentile(data, 75)\n",
+    "iqr = q3 - q1\n",
+    "\n",
+    "print(f\"Q1 (25th percentile): {q1}\")\n",
+    "print(f\"Q3 (75th percentile): {q3}\")\n",
+    "print(f\"IQR (Interquartile Range): {iqr}\")\n",
+    "\n",
+    "# Sub-Example: Find the 90th percentile\n",
+    "p90 = np.percentile(data, 90)\n",
+    "print(f\"90th percentile: {p90}\")"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "#### Data Types & Scales\n",
+    "- **Data Types:**\n",
+    "  - **Numerical:** Data expressed with digits. Can be *Discrete* (countable integers, e.g., number of cars) or *Continuous* (can take any value in a range, e.g., height).\n",
+    "  - **Categorical:** Data that can be sorted into groups or categories (e.g., colors, gender).\n",
+    "- **Data Scales:**\n",
+    "  - **Nominal:** Categorical data without any intrinsic order (e.g., 'red', 'blue', 'green').\n",
+    "  - **Ordinal:** Categorical data with a meaningful order but unknown differences between ranks (e.g., 'low', 'medium', 'high').\n",
+    "  - **Interval:** Ordered numerical data with known differences between values, but no true zero (e.g., temperature in Celsius/Fahrenheit).\n",
+    "  - **Ratio:** Ordered numerical data with known differences and a true, meaningful zero (e.g., height, weight, age)."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Example: Representing different data types and scales in a Pandas DataFrame\n",
+    "df_types = pd.DataFrame({\n",
+    "    'age': [25, 30, 45, 35],  # Numerical Continuous (Ratio scale)\n",
+    "    'num_children': [0, 2, 3, 1], # Numerical Discrete (Ratio scale)\n",
+    "    'education_level': ['High School', 'Bachelors', 'PhD', 'Masters'], # Categorical (Ordinal scale)\n",
+    "    'city': ['New York', 'London', 'Tokyo', 'London'] # Categorical (Nominal scale)\n",
+    "})\n",
+    "\n",
+    "print(\"Data Types according to Pandas:\")\n",
+    "print(df_types.dtypes)\n",
+    "\n",
+    "print(\"\\n--- Example Data ---\")\n",
+    "print(df_types)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "## 📊 Data Distributions\n",
+    "Understanding the distribution of data is key to selecting the right ML model and interpreting its results."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### Probability Distributions\n",
+    "**Definition:** A probability distribution is a mathematical function that describes the likelihood of obtaining the possible values that a random variable can take.\n",
+    "\n",
+    "#### Normal (Gaussian) Distribution\n",
+    "**Definition:** A continuous probability distribution characterized by a symmetric, bell-shaped curve. It's defined by its mean (μ) and standard deviation (σ). Many natural phenomena follow a normal distribution, and it's a core assumption for many statistical tests and ML algorithms (like Linear Regression)."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Main Example: Generate and plot a normal distribution\n",
+    "mu, sigma = 0, 0.1 # mean and standard deviation\n",
+    "s = np.random.normal(mu, sigma, 1000)\n",
+    "\n",
+    "# Plot the histogram and PDF\n",
+    "plt.figure(figsize=(8, 5))\n",
+    "sns.histplot(s, kde=True, stat=\"density\", linewidth=0)\n",
+    "\n",
+    "# Plot the theoretical PDF\n",
+    "xmin, xmax = plt.xlim()\n",
+    "x = np.linspace(xmin, xmax, 100)\n",
+    "p = stats.norm.pdf(x, mu, sigma)\n",
+    "plt.plot(x, p, 'k', linewidth=2, label='Theoretical PDF')\n",
+    "plt.title(f'Normal Distribution (μ={mu}, σ={sigma})')\n",
+    "plt.legend()\n",
+    "plt.show()"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "#### Other Common Distributions\n",
+    "- **Uniform Distribution:** All outcomes are equally likely. (e.g., rolling a fair die).\n",
+    "- **Binomial Distribution:** Discrete distribution of the number of successes in a sequence of 'n' independent experiments, each asking a yes/no question (e.g., number of heads in 10 coin flips).\n",
+    "- **Poisson Distribution:** Discrete distribution expressing the probability of a given number of events occurring in a fixed interval of time or space (e.g., number of customers arriving at a store in an hour).\n",
+    "- **Exponential Distribution:** Continuous distribution describing the time between events in a Poisson point process (e.g., time until the next customer arrives).\n",
+    "- **Bernoulli Distribution:** Discrete distribution for a single trial with two possible outcomes (success/failure), a special case of the Binomial distribution where n=1."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Sub-Example: Binomial Distribution\n",
+    "# Number of heads from 10 fair coin flips, simulated 1000 times\n",
+    "n, p = 10, 0.5  # number of trials, probability of success\n",
+    "binomial_data = np.random.binomial(n, p, 1000)\n",
+    "\n",
+    "plt.figure(figsize=(8, 5))\n",
+    "sns.histplot(binomial_data, discrete=True)\n",
+    "plt.title('Binomial Distribution (n=10, p=0.5)')\n",
+    "plt.xlabel('Number of Successes (Heads)')\n",
+    "plt.ylabel('Frequency')\n",
+    "plt.show()\n",
+    "\n",
+    "# Sub-Example: Poisson Distribution\n",
+    "# Average number of events (lambda) is 3 per interval, simulated 1000 times\n",
+    "lam = 3\n",
+    "poisson_data = np.random.poisson(lam, 1000)\n",
+    "\n",
+    "plt.figure(figsize=(8, 5))\n",
+    "sns.histplot(poisson_data, discrete=True)\n",
+    "plt.title('Poisson Distribution (λ=3)')\n",
+    "plt.xlabel('Number of Events')\n",
+    "plt.ylabel('Frequency')\n",
+    "plt.show()"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "#### Skewness and Kurtosis\n",
+    "- **Skewness:** A measure of the asymmetry of the probability distribution. \n",
+    "  - *Positive Skew:* Tail on the right side is longer (mean > median).\n",
+    "  - *Negative Skew:* Tail on the left side is longer (mean < median).\n",
+    "- **Kurtosis:** A measure of the \"tailedness\" of the probability distribution. It describes how heavy the tails of a distribution are compared to a normal distribution.\n",
+    "  - *High Kurtosis (Leptokurtic):* Heavy tails, more outliers.\n",
+    "  - *Low Kurtosis (Platykurtic):* Light tails, fewer outliers."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Main Example: Calculate Skewness and Kurtosis\n",
+    "skewed_data = stats.skewnorm.rvs(a=5, size=1000) # a > 0 for positive skew\n",
+    "\n",
+    "skewness = stats.skew(skewed_data)\n",
+    "kurtosis = stats.kurtosis(skewed_data) # Fisher's definition (normal=0)\n",
+    "\n",
+    "print(f\"Skewness: {skewness:.2f}\")\n",
+    "print(f\"Kurtosis: {kurtosis:.2f}\")\n",
+    "\n",
+    "sns.histplot(skewed_data, kde=True)\n",
+    "plt.title(\"Positively Skewed Data\")\n",
+    "plt.show()"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "#### Empirical Rule (68–95–99.7 Rule)\n",
+    "**Definition:** For a normal distribution, nearly all values lie within 3 standard deviations of the mean.\n",
+    "- **68%** of data falls within 1 standard deviation (μ ± 1σ).\n",
+    "- **95%** of data falls within 2 standard deviations (μ ± 2σ).\n",
+    "- **99.7%** of data falls within 3 standard deviations (μ ± 3σ)."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Main Example: Visualizing the Empirical Rule\n",
+    "mu, sigma = 0, 1\n",
+    "data = np.random.normal(mu, sigma, 10000)\n",
+    "\n",
+    "within_1_std = np.sum((data > mu - sigma) & (data < mu + sigma)) / len(data) * 100\n",
+    "within_2_std = np.sum((data > mu - 2*sigma) & (data < mu + 2*sigma)) / len(data) * 100\n",
+    "within_3_std = np.sum((data > mu - 3*sigma) & (data < mu + 3*sigma)) / len(data) * 100\n",
+    "\n",
+    "print(f\"Percentage of data within 1 std: {within_1_std:.2f}% (Expected: 68%)\")\n",
+    "print(f\"Percentage of data within 2 std: {within_2_std:.2f}% (Expected: 95%)\")\n",
+    "print(f\"Percentage of data within 3 std: {within_3_std:.2f}% (Expected: 99.7%)\")"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "## 🧮 Probability Theory\n",
+    "The mathematical foundation for dealing with uncertainty, crucial for algorithms that make predictions."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### Conditional Probability & Bayes’ Theorem\n",
+    "- **Conditional Probability:** The probability of an event (A) occurring, given that another event (B) has already occurred. Denoted as P(A|B).\n",
+    "  - Formula: $P(A|B) = P(A \\cap B) / P(B)$\n",
+    "- **Bayes’ Theorem:** Describes the probability of an event, based on prior knowledge of conditions that might be related to the event. It's the foundation of Bayesian statistics and models like Naive Bayes.\n",
+    "  - Formula: $P(A|B) = (P(B|A) * P(A)) / P(B)$"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Main Example: Bayes' Theorem for a medical test\n",
+    "# Let D = Has Disease, T = Tests Positive\n",
+    "\n",
+    "# P(D): Prior probability of having the disease (prevalence)\n",
+    "p_d = 0.01 # 1% of the population has the disease\n",
+    "\n",
+    "# P(T|D): Probability of testing positive if you have the disease (sensitivity)\n",
+    "p_t_given_d = 0.99 # 99% accurate test for those with the disease\n",
+    "\n",
+    "# P(T|~D): Probability of testing positive if you DON'T have the disease (false positive rate)\n",
+    "p_t_given_not_d = 0.05 # 5% false positive rate\n",
+    "\n",
+    "# We need P(T), the total probability of testing positive.\n",
+    "# P(T) = P(T|D)*P(D) + P(T|~D)*P(~D)\n",
+    "p_not_d = 1 - p_d\n",
+    "p_t = (p_t_given_d * p_d) + (p_t_given_not_d * p_not_d)\n",
+    "\n",
+    "# Now, calculate P(D|T): Probability of having the disease given a positive test.\n",
+    "p_d_given_t = (p_t_given_d * p_d) / p_t\n",
+    "\n",
+    "print(f\"Prior probability of having disease P(D): {p_d:.2%}\")\n",
+    "print(f\"Total probability of testing positive P(T): {p_t:.2%}\")\n",
+    "print(f\"Probability of having disease GIVEN a positive test P(D|T): {p_d_given_t:.2%}\")\n",
+    "print(\"\\nEven with a positive test, the chance of having the disease is still low because the disease itself is rare.\")"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "## 📐 Statistical Inference\n",
+    "Making predictions or generalizations about a whole population based on a sample of data."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### Central Limit Theorem (CLT)\n",
+    "**Definition:** The CLT states that the distribution of sample means of a large number of samples taken from a population will be approximately normal, regardless of the distribution of the original population. This is a fundamental concept for hypothesis testing and confidence intervals."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Main Example: Demonstrating the Central Limit Theorem\n",
+    "\n",
+    "# 1. Create a non-normally distributed population (e.g., exponential)\n",
+    "population = np.random.exponential(scale=2, size=10000)\n",
+    "\n",
+    "# 2. Take many samples and calculate their means\n",
+    "sample_means = []\n",
+    "n_samples = 5000\n",
+    "sample_size = 30\n",
+    "\n",
+    "for _ in range(n_samples):\n",
+    "    sample = np.random.choice(population, size=sample_size)\n",
+    "    sample_means.append(np.mean(sample))\n",
+    "\n",
+    "# 3. Plot the distributions\n",
+    "fig, ax = plt.subplots(1, 2, figsize=(14, 5))\n",
+    "\n",
+    "sns.histplot(population, kde=True, ax=ax[0])\n",
+    "ax[0].set_title('Original Population (Exponential)')\n",
+    "\n",
+    "sns.histplot(sample_means, kde=True, ax=ax[1])\n",
+    "ax[1].set_title('Distribution of Sample Means (Looks Normal)')\n",
+    "\n",
+    "plt.show()"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### Hypothesis Testing\n",
+    "**Definition:** A framework for making decisions using data. It involves setting up a **Null Hypothesis (H₀)**, which represents the status quo (e.g., 'no difference'), and an **Alternative Hypothesis (H₁)**, which is what we want to test for.\n",
+    "- **p-value:** The probability of observing the data (or something more extreme) if the null hypothesis were true. \n",
+    "- **Significance Level (α):** A pre-defined threshold (commonly 0.05). If p-value < α, we reject the null hypothesis.\n",
+    "- **Type I Error:** Rejecting a true null hypothesis (False Positive).\n",
+    "- **Type II Error:** Failing to reject a false null hypothesis (False Negative)."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "#### t-test\n",
+    "**Definition:** A statistical test used to determine if there is a significant difference between the means of two groups. Assumes the data are approximately normally distributed."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Main Example: Independent t-test\n",
+    "# H₀: The means of the two groups are equal.\n",
+    "# H₁: The means of the two groups are not equal.\n",
+    "\n",
+    "# Let's compare the heights of two groups of plants\n",
+    "group_a_heights = np.random.normal(loc=20, scale=2, size=30)\n",
+    "group_b_heights = np.random.normal(loc=22, scale=2.5, size=30)\n",
+    "\n",
+    "t_statistic, p_value = stats.ttest_ind(group_a_heights, group_b_heights)\n",
+    "\n",
+    "print(f\"t-statistic: {t_statistic:.2f}\")\n",
+    "print(f\"p-value: {p_value:.4f}\")\n",
+    "\n",
+    "alpha = 0.05\n",
+    "if p_value < alpha:\n",
+    "    print(\"Result: Reject the null hypothesis. There is a significant difference between the groups.\")\n",
+    "else:\n",
+    "    print(\"Result: Fail to reject the null hypothesis. There is no significant difference.\")"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "#### Chi-square Test\n",
+    "**Definition:** A statistical test used to determine if there is a significant association between two categorical variables. It compares observed frequencies to expected frequencies."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Main Example: Chi-square test of independence\n",
+    "# H₀: The two variables are independent (no association).\n",
+    "# H₁: The two variables are dependent (there is an association).\n",
+    "\n",
+    "# Let's test if there is an association between 'Ice Cream Flavor' and 'City'\n",
+    "# Contingency Table (Observed Frequencies)\n",
+    "observed = pd.DataFrame({'Chocolate': [30, 70], 'Vanilla': [45, 55], 'Strawberry': [25, 75]},\n",
+    "                          index=['City A', 'City B'])\n",
+    "\n",
+    "chi2, p, dof, expected = stats.chi2_contingency(observed)\n",
+    "\n",
+    "print(\"Observed Frequencies:\")\n",
+    "print(observed)\n",
+    "print(\"\\nExpected Frequencies (if independent):\")\n",
+    "print(pd.DataFrame(expected, columns=observed.columns, index=observed.index).round(2))\n",
+    "print(f\"\\nChi-square statistic: {chi2:.2f}\")\n",
+    "print(f\"p-value: {p:.4f}\")\n",
+    "\n",
+    "if p < 0.05:\n",
+    "    print(\"Result: Reject H₀. There is a significant association between flavor and city.\")\n",
+    "else:\n",
+    "    print(\"Result: Fail to reject H₀. No significant association found.\")"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "## 📈 Correlation and Regression\n",
+    "Methods for examining the relationship between two or more variables."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### Correlation Coefficient (Pearson, Spearman)\n",
+    "- **Correlation:** Measures the strength and direction of a relationship between two variables. It ranges from -1 to +1.\n",
+    "  - **+1:** Perfect positive linear relationship.\n",
+    "  - **-1:** Perfect negative linear relationship.\n",
+    "  - **0:** No linear relationship.\n",
+    "- **Pearson:** Measures the *linear* relationship between two continuous variables. Assumes data is normally distributed.\n",
+    "- **Spearman:** Measures the *monotonic* relationship between two variables (whether one consistently increases/decreases with the other, not necessarily linearly). It works on ranks and is less sensitive to outliers."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Main Example: Calculate Pearson and Spearman correlation\n",
+    "x_linear = np.linspace(0, 10, 100)\n",
+    "y_linear = 2 * x_linear + np.random.normal(0, 1.5, 100) # Linear relationship\n",
+    "\n",
+    "x_mono = np.linspace(0, 10, 100)\n",
+    "y_mono = np.log(x_mono + 1) + np.random.normal(0, 0.2, 100) # Monotonic, non-linear\n",
+    "\n",
+    "# Pearson correlation\n",
+    "pearson_corr, _ = stats.pearsonr(x_linear, y_linear)\n",
+    "print(f\"Pearson correlation for linear data: {pearson_corr:.2f}\")\n",
+    "\n",
+    "# Spearman correlation\n",
+    "spearman_corr, _ = stats.spearmanr(x_mono, y_mono)\n",
+    "print(f\"Spearman correlation for monotonic data: {spearman_corr:.2f}\")\n",
+    "\n",
+    "# Visualize\n",
+    "fig, ax = plt.subplots(1, 2, figsize=(14, 5))\n",
+    "sns.scatterplot(x=x_linear, y=y_linear, ax=ax[0])\n",
+    "ax[0].set_title(f'Linear Data (Pearson r={pearson_corr:.2f})')\n",
+    "sns.scatterplot(x=x_mono, y=y_mono, ax=ax[1])\n",
+    "ax[1].set_title(f'Monotonic Data (Spearman r={spearman_corr:.2f})')\n",
+    "plt.show()"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### Simple Linear Regression\n",
+    "**Definition:** A statistical method that allows us to summarize and study relationships between a continuous dependent variable (Y) and a single independent variable (X). It finds the best-fitting line through the data points.\n",
+    "Equation: $Y = \\beta_0 + \\beta_1X + \\epsilon$\n",
+    "- $\\beta_0$: Intercept\n",
+    "- $\\beta_1$: Slope (Coefficient)\n",
+    "- $\\epsilon$: Error term"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "from sklearn.linear_model import LinearRegression\n",
+    "\n",
+    "# Main Example: Perform Simple Linear Regression\n",
+    "# Generate synthetic data\n",
+    "X = np.array([i for i in range(20)]).reshape(-1, 1)\n",
+    "y = 3 * X.flatten() + 5 + np.random.normal(0, 4, 20)\n",
+    "\n",
+    "# Create and fit the model\n",
+    "model = LinearRegression()\n",
+    "model.fit(X, y)\n",
+    "\n",
+    "intercept = model.intercept_\n",
+    "coefficient = model.coef_[0]\n",
+    "print(f\"Equation: Y = {intercept:.2f} + {coefficient:.2f}X\")\n",
+    "\n",
+    "# Make predictions\n",
+    "y_pred = model.predict(X)\n",
+    "\n",
+    "# Visualize the regression line\n",
+    "plt.figure(figsize=(8, 5))\n",
+    "plt.scatter(X, y, label='Actual Data')\n",
+    "plt.plot(X, y_pred, color='red', linewidth=3, label='Regression Line')\n",
+    "plt.title('Simple Linear Regression')\n",
+    "plt.xlabel('Independent Variable (X)')\n",
+    "plt.ylabel('Dependent Variable (y)')\n",
+    "plt.legend()\n",
+    "plt.show()"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "## 📊 Model Evaluation Metrics\n",
+    "Quantifiable measures used to assess the performance of a machine learning model."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### Confusion Matrix, Accuracy, Precision, Recall, F1 Score\n",
+    "These are metrics for evaluating **classification** models.\n",
+    "- **Confusion Matrix:** A table showing the performance of a classification model (True Positives, False Positives, True Negatives, False Negatives).\n",
+    "- **Accuracy:** (TP + TN) / Total. The ratio of correctly predicted instances. Can be misleading for imbalanced datasets.\n",
+    "- **Precision:** TP / (TP + FP). Of all positive predictions, how many were actually correct? Measures the cost of a false positive.\n",
+    "- **Recall (Sensitivity):** TP / (TP + FN). Of all actual positives, how many were correctly predicted? Measures the cost of a false negative.\n",
+    "- **F1 Score:** 2 * (Precision * Recall) / (Precision + Recall). The harmonic mean of precision and recall. Useful when you need a balance between precision and recall, especially in imbalanced datasets.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### MAE, MSE, RMSE, R²\n",
+    "These are metrics for evaluating **regression** models.\n",
+    "- **Mean Absolute Error (MAE):** The average of the absolute differences between predicted and actual values. Easy to interpret.\n",
+    "- **Mean Squared Error (MSE):** The average of the squared differences. Penalizes larger errors more heavily.\n",
+    "- **Root Mean Squared Error (RMSE):** The square root of MSE. It is in the same units as the target variable, making it more interpretable than MSE.\n",
+    "- **R² (Coefficient of Determination):** The proportion of the variance in the dependent variable that is predictable from the independent variable(s). Ranges from 0 to 1 (or can be negative for very poor models)."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "## 🔁 Statistical Learning Concepts\n",
+    "Core theoretical concepts that govern how models learn from data and generalize to new data."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### Overfitting and Underfitting\n",
+    "- **Overfitting:** The model learns the training data too well, including its noise and random fluctuations. It performs poorly on new, unseen data.\n",
+    "- **Underfitting:** The model is too simple to capture the underlying structure of the data. It performs poorly on both the training data and new data.\n",
+    "### Bias-Variance Tradeoff\n",
+    "- **Bias:** The error from erroneous assumptions in the learning algorithm. High bias can cause an algorithm to miss the relevant relations between features and target outputs (underfitting).\n",
+    "- **Variance:** The error from sensitivity to small fluctuations in the training set. High variance can cause an algorithm to model the random noise in the training data (overfitting).\n",
+    "The goal is to find a balance between bias and variance."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Conceptual Example: Visualizing the Bias-Variance Tradeoff\n",
+    "from sklearn.pipeline import make_pipeline\n",
+    "from sklearn.preprocessing import PolynomialFeatures\n",
+    "\n",
+    "def true_fun(X):\n",
+    "    return np.cos(1.5 * np.pi * X)\n",
+    "\n",
+    "np.random.seed(0)\n",
+    "n_samples = 30\n",
+    "X = np.sort(np.random.rand(n_samples))\n",
+    "y = true_fun(X) + np.random.randn(n_samples) * 0.1\n",
+    "\n",
+    "degrees = [1, 4, 15]\n",
+    "plt.figure(figsize=(14, 5))\n",
+    "\n",
+    "for i, degree in enumerate(degrees):\n",
+    "    ax = plt.subplot(1, len(degrees), i + 1)\n",
+    "    plt.setp(ax, xticks=(), yticks=())\n",
+    "\n",
+    "    polynomial_features = PolynomialFeatures(degree=degree, include_bias=False)\n",
+    "    linear_regression = LinearRegression()\n",
+    "    pipeline = make_pipeline(polynomial_features, linear_regression)\n",
+    "    pipeline.fit(X[:, np.newaxis], y)\n",
+    "\n",
+    "    X_test = np.linspace(0, 1, 100)\n",
+    "    plt.plot(X_test, pipeline.predict(X_test[:, np.newaxis]), label=\"Model\")\n",
+    "    plt.plot(X_test, true_fun(X_test), label=\"True function\")\n",
+    "    plt.scatter(X, y, edgecolor='b', s=20, label=\"Samples\")\n",
+    "    plt.xlabel(\"x\")\n",
+    "    plt.ylabel(\"y\")\n",
+    "    plt.xlim((0, 1))\n",
+    "    plt.ylim((-2, 2))\n",
+    "    plt.legend(loc=\"best\")\n",
+    "    title = f'Degree {degree}'\n",
+    "    if degree == 1: title += ' (Underfitting / High Bias)'\n",
+    "    if degree == 15: title += ' (Overfitting / High Variance)'\n",
+    "    plt.title(title)\n",
+    "\n",
+    "plt.show()"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### Cross-Validation\n",
+    "**Definition:** A resampling technique used to evaluate ML models on a limited data sample. The data is split into a number of 'folds', and the model is trained and tested multiple times, using a different fold for testing each time. This provides a more robust estimate of the model's performance on unseen data."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "from sklearn.model_selection import cross_val_score\n",
+    "from sklearn.linear_model import LogisticRegression\n",
+    "from sklearn.datasets import make_classification\n",
+    "\n",
+    "# Main Example: 5-Fold Cross-Validation\n",
+    "\n",
+    "# Generate synthetic classification data\n",
+    "X, y = make_classification(n_samples=100, n_features=10, n_informative=5, random_state=42)\n",
+    "\n",
+    "# Create a model\n",
+    "model = LogisticRegression()\n",
+    "\n",
+    "# Perform 5-fold cross-validation\n",
+    "cv_scores = cross_val_score(model, X, y, cv=5, scoring='accuracy')\n",
+    "\n",
+    "print(f\"Individual CV scores: {np.round(cv_scores, 2)}\")\n",
+    "print(f\"Average CV score: {cv_scores.mean():.2f}\")\n",
+    "print(f\"Standard deviation of CV scores: {cv_scores.std():.2f}\")"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "## 🔬 Advanced Topics"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### Principal Component Analysis (PCA)\n",
+    "**Definition:** A dimensionality reduction technique used to transform a large set of correlated variables into a smaller set of uncorrelated variables called principal components. It helps in visualizing high-dimensional data and can improve model performance by removing redundant features."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "from sklearn.decomposition import PCA\n",
+    "from sklearn.preprocessing import StandardScaler\n",
+    "from sklearn.datasets import load_iris\n",
+    "\n",
+    "# Main Example: Applying PCA to the Iris dataset\n",
+    "iris = load_iris()\n",
+    "X = iris.data\n",
+    "y = iris.target\n",
+    "\n",
+    "# It's important to scale data before PCA\n",
+    "X_scaled = StandardScaler().fit_transform(X)\n",
+    "\n",
+    "# Apply PCA to reduce from 4 dimensions to 2\n",
+    "pca = PCA(n_components=2)\n",
+    "X_pca = pca.fit_transform(X_scaled)\n",
+    "\n",
+    "print(f\"Original shape: {X_scaled.shape}\")\n",
+    "print(f\"Shape after PCA: {X_pca.shape}\")\n",
+    "print(f\"Explained variance ratio: {pca.explained_variance_ratio_}\")\n",
+    "print(f\"Total variance explained by 2 components: {np.sum(pca.explained_variance_ratio_):.2%}\")\n",
+    "\n",
+    "# Visualize the result\n",
+    "plt.figure(figsize=(8, 6))\n",
+    "sns.scatterplot(x=X_pca[:, 0], y=X_pca[:, 1], hue=iris.target_names[y], palette='viridis')\n",
+    "plt.title('PCA of Iris Dataset')\n",
+    "plt.xlabel('Principal Component 1')\n",
+    "plt.ylabel('Principal Component 2')\n",
+    "plt.show()"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {},
+   "source": [
+    "### Statistical Tests in ML\n",
+    "- **Shapiro-Wilk Test:** Tests the null hypothesis that data was drawn from a normal distribution. Useful for checking assumptions of other statistical tests (like t-tests or ANOVA).\n",
+    "- **Levene’s Test:** Tests the null hypothesis that all input samples are from populations with equal variances (homoscedasticity). Important for checking assumptions of t-tests and ANOVA."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Sub-Example: Shapiro-Wilk Test for Normality\n",
+    "# H₀: The data is normally distributed.\n",
+    "normal_data = np.random.normal(0, 1, 100)\n",
+    "non_normal_data = np.random.exponential(1, 100)\n",
+    "\n",
+    "stat_norm, p_norm = stats.shapiro(normal_data)\n",
+    "stat_non, p_non = stats.shapiro(non_normal_data)\n",
+    "\n",
+    "print(\"--- Shapiro-Wilk Test ---\")\n",
+    "print(f\"Normal data p-value: {p_norm:.3f}\")\n",
+    "if p_norm > 0.05: print(\"  > Sample looks Gaussian (fail to reject H₀)\")\n",
+    "else: print(\"  > Sample does not look Gaussian (reject H₀)\")\n",
+    "\n",
+    "print(f\"Exponential data p-value: {p_non:.3f}\")\n",
+    "if p_non > 0.05: print(\"  > Sample looks Gaussian (fail to reject H₀)\")\n",
+    "else: print(\"  > Sample does not look Gaussian (reject H₀)\")\n",
+    "\n",
+    "# Sub-Example: Levene's Test for Equal Variances\n",
+    "# H₀: The samples have equal variances.\n",
+    "group1 = np.random.normal(0, 1, 100)\n",
+    "group2 = np.random.normal(0, 1.1, 100) # Similar variance\n",
+    "group3 = np.random.normal(0, 2.5, 100) # Different variance\n",
+    "\n",
+    "stat_eq, p_eq = stats.levene(group1, group2)\n",
+    "stat_neq, p_neq = stats.levene(group1, group3)\n",
+    "\n",
+    "print(\"\\n--- Levene's Test ---\")\n",
+    "print(f\"Equal variance groups p-value: {p_eq:.3f}\")\n",
+    "if p_eq > 0.05: print(\"  > Groups have equal variances (fail to reject H₀)\")\n",
+    "else: print(\"  > Groups have different variances (reject H₀)\")\n",
+    "\n",
+    "print(f\"Unequal variance groups p-value: {p_neq:.3f}\")\n",
+    "if p_neq > 0.05: print(\"  > Groups have equal variances (fail to reject H₀)\")\n",
+    "else: print(\"  > Groups have different variances (reject H₀)\")"
+   ]
+  }
+ ],
+ "metadata": {
+  "kernelspec": {
+   "display_name": "Python 3",
+   "language": "python",
+   "name": "python3"
+  },
+  "language_info": {
+   "codemirror_mode": {
+    "name": "ipython",
+    "version": 3
+   },
+   "file_extension": ".py",
+   "mimetype": "text/x-python",
+   "name": "python",
+   "nbconvert_exporter": "python",
+   "pygments_lexer": "ipython3",
+   "version": "3.8.8"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 4
+}
